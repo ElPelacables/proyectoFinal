@@ -54,7 +54,7 @@
                     </div>
                 </div>
                 <form action="{{ route('logout') }}" method="POST">
-                    @csrf
+                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
                     <button type="submit" style="width:100%; padding:.5rem; border:none; border-radius:8px; background:#0f172a; color:#fff; cursor:pointer; font-weight:600;">
                         Cerrar sesión
                     </button>
@@ -189,7 +189,7 @@
                                     <a href="{{ route('tasks.show', $task) }}" style="flex:1; text-align:center; padding:.35rem; border-radius:8px; background:#f1f5f9; color:#0f172a; text-decoration:none; font-size:.8rem; font-weight:600;">Ver</a>
                                     <a href="{{ route('tasks.edit', $task) }}" style="flex:1; text-align:center; padding:.35rem; border-radius:8px; background:#e0f2fe; color:#0369a1; text-decoration:none; font-size:.8rem; font-weight:600;">Editar</a>
                                     <form action="{{ route('tasks.destroy', $task) }}" method="POST" onsubmit="return confirm('¿Estás seguro de eliminar esta tarea?');" style="flex:1;">
-                                        @csrf
+                                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
                                         @method('DELETE')
                                         <button type="submit" style="width:100%; padding:.35rem; border:none; border-radius:8px; background:#fee2e2; color:#b91c1c; cursor:pointer; font-size:.8rem; font-weight:600;">Eliminar</button>
                                     </form>

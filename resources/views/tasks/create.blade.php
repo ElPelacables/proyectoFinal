@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Crear Tarea</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Tarea — Memento</title>
     <style>
         body { font-family: system-ui, sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
         .group { margin-bottom: 1rem; }
@@ -18,7 +19,7 @@
     <h1>Nueva Tarea</h1>
 
     <form action="{{ route('tasks.store') }}" method="POST">
-        @csrf
+        <input type="hidden" name="_token" value="{{ csrf_token() }}">
 
         <div class="group">
             <label for="nombre">Nombre *</label>

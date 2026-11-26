@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de sesión — Memento</title>
 </head>
 <body>
     <h1>Inicio de sesión</h1>
@@ -20,7 +21,7 @@
     @endif
 
     <form action="{{ route('login.store') }}" method="POST">
-        @csrf
+        <input type="hidden" name="_token" value="{{ csrf_token() }}">
         <div>
             <label for="email">Correo:</label>
             <input type="email" id="email" name="email" value="{{ old('email') }}" required>
@@ -32,9 +33,8 @@
         </div>
         <br>
         <button type="submit">Ingresar</button>
-        
-<br>
-<a href="/recuperar">¿Olvidaste tu contraseña? Recuperar aquí</a>
+        <br>
+        <a href="/recuperar">¿Olvidaste tu contraseña? Recuperar aquí</a>
         <p>¿No tienes una cuenta? <a href="{{ route('register') }}">Regístrate aquí</a></p>
     </form>
 </body>

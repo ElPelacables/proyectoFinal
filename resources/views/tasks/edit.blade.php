@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Editar Tarea</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Tarea — Memento</title>
     <style>
         body { font-family: system-ui, sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
         .group { margin-bottom: 1rem; }
@@ -18,7 +19,7 @@
     <h1>Editar Tarea</h1>
 
     <form action="{{ route('tasks.update', $task) }}" method="POST">
-        @csrf
+        <input type="hidden" name="_token" value="{{ csrf_token() }}">
         @method('PUT')
 
         <div class="group">
