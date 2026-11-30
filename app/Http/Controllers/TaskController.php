@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Historial;
 use App\Models\Task;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -44,7 +45,15 @@ class TaskController extends Controller
         $validated = $this->validateTask($request);
         $validated['user_id'] = Auth::id();
 
-        Task::create($validated);
+        $task = Task::create($validated);
+
+        Historial::create([
+            'user_id'    => Auth::id(),
+            'task_id'    => $task->id,
+            'accion'     => 'Creación',
+            'detalle'    => 'Creó la tarea "' . $task->nombre . '" (' . $task->estado . ').',
+            'created_at' => now(),
+        ]);
 
         return redirect()
             ->route('tasks.index')
@@ -78,6 +87,14 @@ class TaskController extends Controller
         $validated = $this->validateTask($request);
         $task->update($validated);
 
+        Historial::create([
+            'user_id'    => Auth::id(),
+            'task_id'    => $task->id,
+            'accion'     => 'Actualización',
+            'detalle'    => 'Actualizó la tarea "' . $task->nombre . '" a estado "' . $task->estado . '".',
+            'created_at' => now(),
+        ]);
+
         return redirect()
             ->route('tasks.index')
             ->with('success', 'Tarea actualizada correctamente.');
@@ -89,11 +106,30 @@ class TaskController extends Controller
             abort(403, 'No tienes permiso para eliminar esta tarea.');
         }
 
+        $nombreTarea = $task->nombre;
+
+        Historial::create([
+            'user_id'    => Auth::id(),
+            'task_id'    => null,
+            'accion'     => 'Eliminación',
+            'detalle'    => 'Eliminó la tarea "' . $nombreTarea . '".',
+            'created_at' => now(),
+        ]);
+
         $task->delete();
 
         return redirect()
             ->route('tasks.index')
             ->with('success', 'Tarea eliminada correctamente.');
+    }
+
+    public function historial(): View
+    {
+        $registros = Historial::where('user_id', Auth::id())
+            ->orderByDesc('created_at')
+            ->get();
+
+        return view('tasks.historial', compact('registros'));
     }
 
     private function validateTask(Request $request): array

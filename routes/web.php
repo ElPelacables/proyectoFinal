@@ -1,7 +1,10 @@
 <?php
 
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\TaskController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -18,34 +21,21 @@ Route::post('/registro', [RegisterController::class, 'store'])->name('register.s
 
 Route::middleware('auth')->group(function () {
     Route::get('/inicio', function () {
-        return view('inicio');
+        return redirect()->route('tasks.index');
     })->name('inicio');
-    Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+    Route::post('/logout', [LoginController::class, 'logout'])->name('logout');Route::get('/historial', [TaskController::class, 'historial'])->name('tasks.historial');
+
+    Route::resource('tasks', TaskController::class);
 });
 
-use App\Http\Controllers\PasswordResetController;
-
-// Ruta para solicitar el correo (Cumple CA-03.1)
-Route::post('/recuperar-password', [PasswordResetController::class, 'solicitarRecuperacion']);
-
-// Ruta para enviar la nueva contraseña con el token
-Route::post('/restablecer-password', [PasswordResetController::class, 'restablecerPassword']);
-// Ruta para MOSTRAR el formulario de recuperación
+// Rutas de recuperación y restablecimiento de contraseña
 Route::get('/recuperar', function () {
     return view('recuperar');
 });
+Route::post('/recuperar-password', [PasswordResetController::class, 'solicitarRecuperacion']);
 
-// (Asegúrate de que esta ruta esté en web.php y no en api.php para que funcione con el formulario Blade)
-Route::post('/recuperar-password', [\App\Http\Controllers\PasswordResetController::class, 'solicitarRecuperacion']);
-use Illuminate\Http\Request;
-
-// Ruta para MOSTRAR el formulario de nueva contraseña
 Route::get('/restablecer', function (Request $request) {
-    // Le pasamos el token de la URL a la vista para que pueda enviarlo al controlador
     return view('restablecer', ['token' => $request->token]);
 });
-use App\Http\Controllers\TaskController;
-
-Route::middleware('auth')->group(function () {
-    Route::resource('tasks', TaskController::class);
-});
+Route::post('/restablecer-password', [PasswordResetController::class, 'restablecerPassword']);

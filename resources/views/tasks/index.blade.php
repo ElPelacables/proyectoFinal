@@ -5,8 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Memento — Organizador de Tareas y Calendario</title>
     <link rel="stylesheet" href="{{ asset('memento/styles.css') }}">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+    </style>
 </head>
-<body style="margin:0; font-family:system-ui,-apple-system,sans-serif;">
+<body style="margin:0; font-family:system-ui,-apple-system,sans-serif; background:#bae0ff;">
     @php
         $user = Auth::user();
         $initials = collect(explode(' ', $user->name ?? 'U'))->map(fn($w) => mb_substr($w, 0, 1))->take(2)->implode('');
@@ -18,9 +23,9 @@
         $pendingCount = $tasks->where('estado', '!=', 'Completada')->count();
     @endphp
 
-    <div class="app-shell" style="display:flex; min-height:100vh; background:#bae0ff;">
-        {{-- BARRA LATERAL IZQUIERDA (MEMENTO) --}}
-        <aside class="sidebar" style="width:260px; background:#4596f3; color:#fff; padding:1.25rem; display:flex; flex-direction:column; justify-content:space-between;">
+    <div class="app-shell" style="min-height:100vh; background:#bae0ff;">
+        {{-- BARRA LATERAL IZQUIERDA FIJA (MEMENTO) --}}
+        <aside class="sidebar" style="position:fixed; top:0; left:0; bottom:0; width:260px; background:#4596f3; color:#fff; padding:1.25rem; display:flex; flex-direction:column; justify-content:space-between; z-index:20; overflow-y:auto;">
             <div>
                 <div style="display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.2rem; margin-bottom:1.5rem;">
                     <span style="width:28px; height:28px; background:#0f172a; border-radius:8px; display:inline-block;"></span>
@@ -39,21 +44,24 @@
                     <a href="{{ route('tasks.index', ['search' => request('search')]) }}" style="display:block; padding:.65rem .9rem; border-radius:10px; background:{{ request('filter') !== 'pendientes' ? '#fff' : 'rgba(255,255,255,.2)' }}; color:{{ request('filter') !== 'pendientes' ? '#111827' : '#fff' }}; font-weight:600; text-decoration:none;">
                         📅 Mes
                     </a>
+                    <a href="{{ route('tasks.historial') }}" style="display:block; padding:.65rem .9rem; border-radius:10px; background:rgba(255,255,255,.2); color:#fff; font-weight:600; text-decoration:none;">
+                        🕒 Historial
+                    </a>
                 </nav>
             </div>
 
             {{-- PERFIL DEL USUARIO AUTENTICADO --}}
             <div style="border-top:1px solid rgba(255,255,255,.25); padding-top:1rem;">
                 <div style="display:flex; align-items:center; gap:10px; margin-bottom:.75rem;">
-                    <div style="width:36px; height:36px; border-radius:50%; background:#f97316; display:flex; align-items:center; justify-content:center; font-weight:700;">
+                    <div style="width:36px; height:36px; border-radius:50%; background:#f97316; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">
                         {{ strtoupper($initials) }}
                     </div>
-                    <div>
-                        <div style="font-weight:600; font-size:.95rem;">{{ $user->name }}</div>
-                        <div style="font-size:.75rem; opacity:.85;">{{ $user->email }}</div>
+                    <div style="overflow:hidden;">
+                        <div style="font-weight:600; font-size:.95rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ $user->name }}</div>
+                        <div style="font-size:.75rem; opacity:.85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ $user->email }}</div>
                     </div>
                 </div>
-                <form action="{{ route('logout') }}" method="POST">
+                <form id="logout-form" action="{{ route('logout') }}" method="POST">
                     <input type="hidden" name="_token" value="{{ csrf_token() }}">
                     <button type="submit" style="width:100%; padding:.5rem; border:none; border-radius:8px; background:#0f172a; color:#fff; cursor:pointer; font-weight:600;">
                         Cerrar sesión
@@ -62,27 +70,27 @@
             </div>
         </aside>
 
-        {{-- CONTENIDO PRINCIPAL --}}
-        <main style="flex:1; display:flex; flex-direction:column;">
-            {{-- BARRA SUPERIOR --}}
-            <header style="background:#56a3f5; padding:.85rem 2rem; display:flex; justify-content:space-between; align-items:center;">
-                <form action="{{ route('tasks.index') }}" method="GET" style="width:380px; position:relative; display:flex; align-items:center;">
-                    @if(request('filter'))
-                        <input type="hidden" name="filter" value="{{ request('filter') }}">
-                    @endif
-                    <input type="text" name="search" value="{{ request('search') }}" placeholder="🔍 Buscar recordatorios..."
-                           style="width:100%; padding:.55rem 2.2rem .55rem 1rem; border-radius:10px; border:none; outline:none;">
-                    @if(request()->filled('search'))
-                        <a href="{{ route('tasks.index', request()->only('filter')) }}" title="Limpiar búsqueda"
-                           style="position:absolute; right:10px; color:#64748b; text-decoration:none; font-weight:700; font-size:.9rem;">✕</a>
-                    @endif
-                </form>
+        {{-- BARRA SUPERIOR FIJA --}}
+        <header style="position:fixed; top:0; left:260px; right:0; height:68px; background:#56a3f5; padding:0 2rem; display:flex; justify-content:space-between; align-items:center; z-index:15; box-shadow:0 2px 10px rgba(15,23,42,.08);">
+            <form action="{{ route('tasks.index') }}" method="GET" style="width:380px; max-width:100%; position:relative; display:flex; align-items:center;">
+                @if(request('filter'))
+                    <input type="hidden" name="filter" value="{{ request('filter') }}">
+                @endif
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="🔍 Buscar recordatorios..."
+                       style="width:100%; padding:.55rem 2.2rem .55rem 1rem; border-radius:10px; border:none; outline:none;">
+                @if(request()->filled('search'))
+                    <a href="{{ route('tasks.index', request()->only('filter')) }}" title="Limpiar búsqueda"
+                       style="position:absolute; right:10px; color:#64748b; text-decoration:none; font-weight:700; font-size:.9rem;">✕</a>
+                @endif
+            </form>
 
-                <div style="display:flex; align-items:center; gap:12px;">
-                    <span style="color:#fff; font-weight:600;">{{ $user->name }}</span>
-                </div>
-            </header>
+            <div style="display:flex; align-items:center; gap:12px;">
+                <span style="color:#fff; font-weight:600;">{{ $user->name }}</span>
+            </div>
+        </header>
 
+        {{-- CONTENIDO PRINCIPAL DESPLAZABLE --}}
+        <main style="margin-left:260px; padding-top:68px; min-height:100vh;">
             <div style="padding:1.75rem 2rem; max-width:1150px; width:100%; margin:0 auto;">
                 @if(session('success'))
                     <div style="background:#dcfce7; color:#166534; padding:.75rem 1rem; border-radius:10px; margin-bottom:1rem; font-weight:500;">
@@ -211,5 +219,29 @@
     </div>
 
     <script src="{{ asset('memento/script.js') }}"></script>
+    <script>
+        (function () {
+            const TIEMPO_INACTIVIDAD_MS = 60 * 1000;
+            let temporizador;
+
+            function cerrarSesionPorInactividad() {
+                const form = document.getElementById('logout-form');
+                if (form) {
+                    form.submit();
+                }
+            }
+
+            function reiniciarTemporizador() {
+                clearTimeout(temporizador);
+                temporizador = setTimeout(cerrarSesionPorInactividad, TIEMPO_INACTIVIDAD_MS);
+            }
+
+            ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart', 'click'].forEach(function (evento) {
+                document.addEventListener(evento, reiniciarTemporizador, true);
+            });
+
+            reiniciarTemporizador();
+        })();
+    </script>
 </body>
 </html>
