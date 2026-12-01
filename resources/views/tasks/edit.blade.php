@@ -8,11 +8,18 @@
         :root {
             --blue: #539ce8;
             --blue-hover: #3f88d6;
+            --sky: #b4dbf5;
             --navy: #1a1060;
             --muted: #64748b;
             --line: #e2e8f0;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
             font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             color: var(--navy);
@@ -23,6 +30,7 @@
             justify-content: center;
             padding: 1.5rem;
         }
+
         .form-card {
             width: 100%;
             max-width: 540px;
@@ -31,23 +39,82 @@
             padding: 2.35rem 2.25rem;
             box-shadow: 0 16px 40px rgba(26, 16, 96, 0.12);
         }
+
         .header-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 0.75rem;
             margin-bottom: 0.35rem;
         }
-        .brand { display: flex; align-items: center; gap: 8px; }
-        .brand-logo { width: 24px; height: 24px; background: #0f172a; border-radius: 7px; display: inline-block; }
-        .brand-name { font-size: 1rem; font-weight: 700; color: var(--navy); }
-        .back-link { font-size: 0.85rem; font-weight: 600; color: var(--muted); text-decoration: none; }
-        .back-link:hover { color: var(--navy); }
-        h1 { font-size: 1.6rem; font-weight: 700; color: #0f172a; margin: 0.75rem 0 0.25rem; }
-        .subtitle { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.65rem; }
-        .group { margin-bottom: 1.15rem; }
-        .date-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-        label { display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.4rem; }
-        input[type="text"], input[type="date"], textarea, select {
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-logo {
+            width: 24px;
+            height: 24px;
+            background: #0f172a;
+            border-radius: 7px;
+            display: inline-block;
+        }
+
+        .brand-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .back-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: var(--navy);
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-top: 0.75rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 1.65rem;
+        }
+
+        .group {
+            margin-bottom: 1.15rem;
+        }
+
+        .date-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 0.4rem;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        textarea,
+        select {
             width: 100%;
             padding: 0.72rem 0.95rem;
             font-size: 0.95rem;
@@ -59,14 +126,33 @@
             outline: none;
             transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
         }
-        textarea { resize: vertical; min-height: 92px; }
-        input:focus, textarea:focus, select:focus {
+
+        textarea {
+            resize: vertical;
+            min-height: 92px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
             background: #ffffff;
             border-color: var(--blue);
             box-shadow: 0 0 0 3px rgba(83, 156, 232, 0.2);
         }
-        .error { color: #dc2626; font-size: 0.82rem; margin-top: 0.35rem; font-weight: 500; }
-        .actions { display: flex; gap: 0.75rem; margin-top: 1.6rem; }
+
+        .error {
+            color: #dc2626;
+            font-size: 0.82rem;
+            margin-top: 0.35rem;
+            font-weight: 500;
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.6rem;
+        }
+
         .btn {
             flex: 1;
             padding: 0.8rem 1rem;
@@ -80,20 +166,94 @@
             text-align: center;
             transition: background-color 0.2s, transform 0.1s;
         }
-        .btn-primary { background: var(--blue); color: #ffffff; box-shadow: 0 6px 16px rgba(83, 156, 232, 0.35); }
-        .btn-primary:hover { background: var(--blue-hover); }
-        .btn-secondary { background: #f1f5f9; color: #334155; }
-        .btn-secondary:hover { background: #e2e8f0; color: #0f172a; }
-        @media (max-width: 520px) { .date-grid { grid-template-columns: 1fr; } }
+
+        .btn:active {
+            transform: scale(0.99);
+        }
+
+        .btn-primary {
+            background: var(--blue);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(83, 156, 232, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: var(--blue-hover);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        /* PALETA ACCESIBLE DE ALTO CONTRASTE PARA DALTONISMO (OKABE-ITO) */
+        body.modo-daltonismo {
+            background: #f4f1ea !important;
+            color: #111111 !important;
+        }
+        body.modo-daltonismo .form-card {
+            border: 2px solid #111111 !important;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14) !important;
+        }
+        body.modo-daltonismo .brand-logo {
+            background: #004488 !important;
+        }
+        body.modo-daltonismo #daltonismo-btn {
+            background: #ffdd57 !important;
+            color: #111111 !important;
+            border: 2px solid #111111 !important;
+        }
+        body.modo-daltonismo .btn-primary {
+            background: #004488 !important;
+            color: #ffffff !important;
+            box-shadow: none !important;
+        }
+        body.modo-daltonismo .btn-secondary {
+            border: 1px solid #111111 !important;
+            color: #111111 !important;
+        }
+        body.modo-daltonismo input:focus,
+        body.modo-daltonismo textarea:focus,
+        body.modo-daltonismo select:focus {
+            border-color: #004488 !important;
+            box-shadow: 0 0 0 3px rgba(0, 68, 136, 0.25) !important;
+        }
+
+        @media (max-width: 520px) {
+            .date-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
+    <script>
+        if (localStorage.getItem('memento_daltonismo') === '1') {
+            document.body.classList.add('modo-daltonismo');
+        }
+    </script>
+
     <main class="form-card">
         <div class="header-row">
+            <button type="button" id="daltonismo-btn" title="Alternar modo daltonismo"
+                    style="display:inline-flex; align-items:center; gap:6px; background:#004488; color:#fff; border:none; padding:.45rem .8rem; border-radius:10px; cursor:pointer; font-weight:600; font-size:.8rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="daltonismo-label">Modo Daltonismo</span>
+            </button>
+
             <div class="brand">
                 <span class="brand-logo"></span>
                 <span class="brand-name">Recordery</span>
             </div>
+
             <a href="{{ route('tasks.index') }}" class="back-link">← Volver al calendario</a>
         </div>
 
@@ -134,12 +294,19 @@
                 <label for="estado">Estado *</label>
                 <select id="estado" name="estado">
                     @foreach(['Pendiente', 'En progreso', 'Completada'] as $estado)
-                        <option value="{{ $estado }}" {{ old('estado', $task->estado) ===$estado ? 'selected' : '' }}>
+                        <option value="{{ $estado }}" {{ old('estado', $task->estado) === $estado ? 'selected' : '' }}>
                             {{ $estado }}
                         </option>
                     @endforeach
                 </select>
                 @error('estado') <div class="error">{{ $message }}</div> @enderror
+            </div>
+
+            <div class="group">
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600; color:#0f172a; margin-bottom:0;">
+                    <input type="checkbox" name="prioritario" value="1" {{ old('prioritario', $task->prioritario) ? 'checked' : '' }}>
+                    <span>🔥 Marcar como recordatorio prioritario</span>
+                </label>
             </div>
 
             <div class="actions">
@@ -150,6 +317,30 @@
     </main>
 
     <script>
+        (function () {
+            const btn = document.getElementById('daltonismo-btn');
+            const label = document.getElementById('daltonismo-label');
+            const CLAVE = 'memento_daltonismo';
+
+            function actualizarTexto() {
+                const activo = document.body.classList.contains('modo-daltonismo');
+                if (label) {
+                    label.textContent = activo ? 'Daltonismo: ON' : 'Modo Daltonismo';
+                }
+            }
+
+            actualizarTexto();
+
+            if (btn) {
+                btn.addEventListener('click', function () {
+                    const nuevo = !document.body.classList.contains('modo-daltonismo');
+                    localStorage.setItem(CLAVE, nuevo ? '1' : '0');
+                    document.body.classList.toggle('modo-daltonismo', nuevo);
+                    actualizarTexto();
+                });
+            }
+        })();
+
         (function () {
             const TIEMPO_INACTIVIDAD_MS = 60 * 1000;
             let temporizador;

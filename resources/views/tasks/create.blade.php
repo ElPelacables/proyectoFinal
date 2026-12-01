@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crear Tarea — Memento</title>
+    <title>Crear Tarea — Recordery</title>
     <style>
         :root {
             --blue: #539ce8;
@@ -197,10 +197,68 @@
             }
         }
     </style>
+    <style>
+    body.modo-daltonismo {
+        background: #f4f1ea !important;
+        color: #111111 !important;
+    }
+    body.modo-daltonismo .form-card,
+    body.modo-daltonismo .container,
+    body.modo-daltonismo .card,
+    body.modo-daltonismo .auth-card {
+        border: 2px solid #111111 !important;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14) !important;
+    }
+    body.modo-daltonismo .brand-logo {
+        background: #004488 !important;
+    }
+    body.modo-daltonismo .btn-primary,
+    body.modo-daltonismo button[type="submit"] {
+        background: #004488 !important;
+        color: #ffffff !important;
+        box-shadow: none !important;
+    }
+    body.modo-daltonismo .btn-secondary,
+    body.modo-daltonismo .back-btn,
+    body.modo-daltonismo .back-link {
+        border: 1px solid #111111 !important;
+        color: #111111 !important;
+    }
+    body.modo-daltonismo .btn-danger {
+        background: #d55e00 !important;
+        color: #ffffff !important;
+    }
+    body.modo-daltonismo .badge-creacion,
+    body.modo-daltonismo .badge-actualizacion,
+    body.modo-daltonismo .badge-eliminacion {
+        background: #ffdd57 !important;
+        color: #111111 !important;
+        border: 1px solid #111111 !important;
+    }
+    body.modo-daltonismo input:focus,
+    body.modo-daltonismo textarea:focus,
+    body.modo-daltonismo select:focus {
+        border-color: #004488 !important;
+        box-shadow: 0 0 0 3px rgba(0, 68, 136, 0.25) !important;
+    }
+</style>
 </head>
 <body>
+    <script>
+    if (localStorage.getItem('memento_daltonismo') === '1') {
+        document.body.classList.add('modo-daltonismo');
+    }
+</script>
     <main class="form-card">
         <div class="header-row">
+            <button type="button" id="daltonismo-btn" title="Alternar modo daltonismo"
+        style="display:inline-flex; align-items:center; gap:6px; background:#004488; color:#fff; border:none; padding:.42rem .75rem; border-radius:9px; cursor:pointer; font-weight:600; font-size:.8rem;">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+    </svg>
+    <span id="daltonismo-label">Modo Daltonismo</span>
+</button>
             <div class="brand">
                 <span class="brand-logo"></span>
                 <span class="brand-name">Recordery</span>
@@ -250,6 +308,13 @@
                     @endforeach
                 </select>
                 @error('estado') <div class="error">{{ $message }}</div> @enderror
+            </div>
+
+            <div class="group">
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600; color:#0f172a; margin-bottom:0;">
+                    <input type="checkbox" name="prioritario" value="1" {{ old('prioritario') ? 'checked' : '' }}>
+                    <span>🔥 Marcar como recordatorio prioritario</span>
+                </label>
             </div>
 
             <div class="actions">

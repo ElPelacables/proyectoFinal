@@ -30,7 +30,7 @@
             padding: 1.5rem;
         }
 
-        .detail-card {
+        .card {
             width: 100%;
             max-width: 540px;
             background: #ffffff;
@@ -43,7 +43,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 1.35rem;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
         }
 
         .brand {
@@ -77,71 +78,84 @@
             color: var(--navy);
         }
 
-        .badge {
+        .badges {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 0.75rem;
+        }
+
+        .status-badge {
             display: inline-block;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
-            padding: 0.32rem 0.8rem;
-            border-radius: 999px;
             background: #eff6ff;
             color: #2563eb;
-            margin-bottom: 0.75rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+
+        .priority-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
         }
 
         h1 {
             font-size: 1.65rem;
             font-weight: 700;
             color: #0f172a;
-            margin-bottom: 0.85rem;
-            line-height: 1.25;
+            margin-bottom: 1rem;
         }
 
         .section-label {
-            display: block;
-            font-size: 0.78rem;
-            font-weight: 600;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
             color: var(--muted);
             text-transform: uppercase;
-            letter-spacing: 0.04em;
             margin-bottom: 0.4rem;
         }
 
-        .desc {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            color: #475569;
+        .desc-box {
             background: #f8fafc;
             border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 1rem 1.1rem;
-            margin-bottom: 1.35rem;
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+            font-size: 0.92rem;
+            color: #334155;
+            margin-bottom: 1.15rem;
+            min-height: 52px;
         }
 
-        .dates-box {
+        .dates-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-            margin-bottom: 1.85rem;
+            gap: 0.85rem;
+            margin-bottom: 1.5rem;
         }
 
-        .date-item {
+        .date-box {
             background: #f8fafc;
             border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 0.9rem 1rem;
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
         }
 
-        .date-item span {
+        .date-box span {
             display: block;
             font-size: 0.78rem;
-            font-weight: 600;
             color: var(--muted);
             margin-bottom: 0.25rem;
         }
 
-        .date-item strong {
+        .date-box strong {
             font-size: 0.98rem;
             color: #0f172a;
         }
@@ -160,23 +174,7 @@
             text-decoration: none;
             font-size: 0.95rem;
             font-weight: 600;
-            font-family: inherit;
             text-align: center;
-            transition: background-color 0.2s, transform 0.1s;
-        }
-
-        .btn:active {
-            transform: scale(0.99);
-        }
-
-        .btn-primary {
-            background: var(--blue);
-            color: #ffffff;
-            box-shadow: 0 6px 16px rgba(83, 156, 232, 0.35);
-        }
-
-        .btn-primary:hover {
-            background: var(--blue-hover);
         }
 
         .btn-secondary {
@@ -189,35 +187,103 @@
             color: #0f172a;
         }
 
-        @media (max-width: 520px) {
-            .dates-box {
-                grid-template-columns: 1fr;
-            }
+        .btn-primary {
+            background: var(--blue);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(83, 156, 232, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: var(--blue-hover);
+        }
+
+        /* PALETA ACCESIBLE DE ALTO CONTRASTE PARA DALTONISMO (OKABE-ITO) */
+        body.modo-daltonismo {
+            background: #f4f1ea !important;
+            color: #111111 !important;
+        }
+        body.modo-daltonismo .card {
+            border: 2px solid #111111 !important;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14) !important;
+        }
+        body.modo-daltonismo .brand-logo {
+            background: #004488 !important;
+        }
+        body.modo-daltonismo #daltonismo-btn {
+            background: #ffdd57 !important;
+            color: #111111 !important;
+            border: 2px solid #111111 !important;
+        }
+        body.modo-daltonismo .status-badge {
+            background: #004488 !important;
+            color: #ffffff !important;
+        }
+        body.modo-daltonismo .priority-badge {
+            background: #d55e00 !important;
+            color: #ffffff !important;
+        }
+        body.modo-daltonismo .desc-box,
+        body.modo-daltonismo .date-box {
+            background: #ffffff !important;
+            border: 2px solid #004488 !important;
+        }
+        body.modo-daltonismo .btn-primary {
+            background: #004488 !important;
+            color: #ffffff !important;
+            box-shadow: none !important;
+        }
+        body.modo-daltonismo .btn-secondary {
+            border: 1px solid #111111 !important;
+            color: #111111 !important;
         }
     </style>
 </head>
 <body>
-    <main class="detail-card">
+    <script>
+        if (localStorage.getItem('memento_daltonismo') === '1') {
+            document.body.classList.add('modo-daltonismo');
+        }
+    </script>
+
+    <main class="card">
         <div class="header-row">
+            <button type="button" id="daltonismo-btn" title="Alternar modo daltonismo"
+                    style="display:inline-flex; align-items:center; gap:6px; background:#004488; color:#fff; border:none; padding:.45rem .8rem; border-radius:10px; cursor:pointer; font-weight:600; font-size:.8rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="daltonismo-label">Modo Daltonismo</span>
+            </button>
+
             <div class="brand">
                 <span class="brand-logo"></span>
                 <span class="brand-name">Recordery</span>
             </div>
+
             <a href="{{ route('tasks.index') }}" class="back-link">← Volver al calendario</a>
         </div>
 
-        <span class="badge">● {{ $task->estado }}</span>
+        <div class="badges">
+            <span class="status-badge">● {{ $task->estado }}</span>
+            @if($task->prioritario)
+                <span class="priority-badge">🔥 PRIORITARIO</span>
+            @endif
+        </div>
+
         <h1>{{ $task->nombre }}</h1>
 
-        <span class="section-label">Descripción</span>
-        <p class="desc">{{ $task->descripcion ?: 'Sin descripción adicional.' }}</p>
+        <div class="section-label">Descripción</div>
+        <div class="desc-box">
+            {{ $task->descripcion ?: 'Sin descripción adicional.' }}
+        </div>
 
-        <div class="dates-box">
-            <div class="date-item">
+        <div class="dates-grid">
+            <div class="date-box">
                 <span>Fecha de inicio</span>
                 <strong>{{ $task->fecha_inicio->format('d/m/Y') }}</strong>
             </div>
-            <div class="date-item">
+            <div class="date-box">
                 <span>Fecha de fin</span>
                 <strong>{{ $task->fecha_fin->format('d/m/Y') }}</strong>
             </div>
@@ -231,9 +297,32 @@
 
     <script>
         (function () {
+            const btn = document.getElementById('daltonismo-btn');
+            const label = document.getElementById('daltonismo-label');
+            const CLAVE = 'memento_daltonismo';
+
+            function actualizarTexto() {
+                const activo = document.body.classList.contains('modo-daltonismo');
+                if (label) {
+                    label.textContent = activo ? 'Daltonismo: ON' : 'Modo Daltonismo';
+                }
+            }
+
+            actualizarTexto();
+
+            if (btn) {
+                btn.addEventListener('click', function () {
+                    const nuevo = !document.body.classList.contains('modo-daltonismo');
+                    localStorage.setItem(CLAVE, nuevo ? '1' : '0');
+                    document.body.classList.toggle('modo-daltonismo', nuevo);
+                    actualizarTexto();
+                });
+            }
+        })();
+
+        (function () {
             const TIEMPO_INACTIVIDAD_MS = 60 * 1000;
             let temporizador;
-
             function cerrarSesionPorInactividad() {
                 const f = document.createElement('form');
                 f.method = 'POST';
@@ -246,16 +335,13 @@
                 document.body.appendChild(f);
                 f.submit();
             }
-
             function reiniciarTemporizador() {
                 clearTimeout(temporizador);
                 temporizador = setTimeout(cerrarSesionPorInactividad, TIEMPO_INACTIVIDAD_MS);
             }
-
             ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart', 'click'].forEach(function (evento) {
                 document.addEventListener(evento, reiniciarTemporizador, true);
             });
-
             reiniciarTemporizador();
         })();
     </script>

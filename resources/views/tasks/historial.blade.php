@@ -31,6 +31,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
             margin-bottom: 1.5rem;
             padding-bottom: 1rem;
             border-bottom: 1px solid #f1f5f9;
@@ -76,16 +77,72 @@
         .detail { font-size: 0.92rem; color: #1e293b; font-weight: 500; }
         .time { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
         .empty { text-align: center; padding: 2.5rem 1rem; color: var(--muted); font-size: 0.95rem; }
+
+        /* PALETA ACCESIBLE DE ALTO CONTRASTE PARA DALTONISMO (OKABE-ITO) */
+        body.modo-daltonismo {
+            background: #f4f1ea !important;
+            color: #111111 !important;
+        }
+        body.modo-daltonismo .container {
+            border: 2px solid #111111 !important;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14) !important;
+        }
+        body.modo-daltonismo .brand-logo {
+            background: #004488 !important;
+        }
+        body.modo-daltonismo #daltonismo-btn {
+            background: #ffdd57 !important;
+            color: #111111 !important;
+            border: 2px solid #111111 !important;
+        }
+        body.modo-daltonismo .back-btn {
+            border: 1px solid #111111 !important;
+            color: #111111 !important;
+        }
+        body.modo-daltonismo .item {
+            background: #ffffff !important;
+            border: 2px solid #004488 !important;
+        }
+        body.modo-daltonismo .badge-creacion {
+            background: #004488 !important;
+            color: #ffffff !important;
+        }
+        body.modo-daltonismo .badge-actualizacion {
+            background: #ffdd57 !important;
+            color: #111111 !important;
+            border: 1px solid #111111 !important;
+        }
+        body.modo-daltonismo .badge-eliminacion {
+            background: #d55e00 !important;
+            color: #ffffff !important;
+        }
     </style>
 </head>
 <body>
+    <script>
+        if (localStorage.getItem('memento_daltonismo') === '1') {
+            document.body.classList.add('modo-daltonismo');
+        }
+    </script>
+
     <main class="container">
         <div class="top-bar">
             <div class="brand">
                 <span class="brand-logo"></span>
                 <span class="brand-name">Recordery</span>
             </div>
-            <a href="{{ route('tasks.index') }}" class="back-btn">← Volver al calendario</a>
+
+            <div style="display:flex; align-items:center; gap:10px;">
+                <button type="button" id="daltonismo-btn" title="Alternar modo daltonismo"
+                        style="display:inline-flex; align-items:center; gap:6px; background:#004488; color:#fff; border:none; padding:.48rem .85rem; border-radius:10px; cursor:pointer; font-weight:600; font-size:.82rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="daltonismo-label">Modo Daltonismo</span>
+                </button>
+                <a href="{{ route('tasks.index') }}" class="back-btn">← Volver al calendario</a>
+            </div>
         </div>
 
         <h1>Historial de actividad</h1>
@@ -116,6 +173,30 @@
     </main>
 
     <script>
+        (function () {
+            const btn = document.getElementById('daltonismo-btn');
+            const label = document.getElementById('daltonismo-label');
+            const CLAVE = 'memento_daltonismo';
+
+            function actualizarTexto() {
+                const activo = document.body.classList.contains('modo-daltonismo');
+                if (label) {
+                    label.textContent = activo ? 'Daltonismo: ON' : 'Modo Daltonismo';
+                }
+            }
+
+            actualizarTexto();
+
+            if (btn) {
+                btn.addEventListener('click', function () {
+                    const nuevo = !document.body.classList.contains('modo-daltonismo');
+                    localStorage.setItem(CLAVE, nuevo ? '1' : '0');
+                    document.body.classList.toggle('modo-daltonismo', nuevo);
+                    actualizarTexto();
+                });
+            }
+        })();
+
         (function () {
             const TIEMPO_INACTIVIDAD_MS = 60 * 1000;
             let temporizador;

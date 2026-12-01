@@ -17,6 +17,7 @@ class Task extends Model
         'fecha_inicio',
         'fecha_fin',
         'estado',
+        'prioritario',
     ];
 
     protected function casts(): array
@@ -24,6 +25,7 @@ class Task extends Model
         return [
             'fecha_inicio' => 'date',
             'fecha_fin' => 'date',
+            'prioritario'  => 'boolean',
         ];
     }
 

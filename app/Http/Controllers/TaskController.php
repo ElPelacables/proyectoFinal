@@ -13,6 +13,10 @@ class TaskController extends Controller
 {
     public function index(Request $request): View
     {
+        $baseQuery = Task::where('user_id', Auth::id());
+        $pendingCount = (clone $baseQuery)->where('estado', '!=', 'Completada')->count();
+        $priorityCount = (clone $baseQuery)->where('prioritario', true)->count();
+
         $query = Task::where('user_id', Auth::id());
 
         if ($request->filled('search')) {
@@ -25,14 +29,15 @@ class TaskController extends Controller
 
         if ($request->input('filter') === 'pendientes') {
             $query->where('estado', '!=', 'Completada');
+        } elseif ($request->input('filter') === 'prioritarios') {
+            $query->where('prioritario', true);
         }
 
         $tasks = $query->orderBy('fecha_inicio')->get();
 
         $month = (int) $request->query('month', now()->month);
         $year = (int) $request->query('year', now()->year);
-
-        return view('tasks.index', compact('tasks', 'month', 'year'));
+return view('tasks.index', compact('tasks', 'month', 'year', 'pendingCount', 'priorityCount'));
     }
 
     public function create(): View
@@ -134,7 +139,7 @@ class TaskController extends Controller
 
     private function validateTask(Request $request): array
     {
-        return $request->validate(
+        $validated = $request->validate(
             [
                 'nombre' => ['required', 'string', 'max:255'],
                 'descripcion' => ['nullable', 'string'],
@@ -151,5 +156,9 @@ class TaskController extends Controller
                 'estado.in' => 'El estado solo puede ser: Pendiente, En progreso o Completada.',
             ]
         );
+
+        $validated['prioritario'] = $request->boolean('prioritario');
+
+        return $validated;
     }
 }
